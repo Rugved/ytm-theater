@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Theater Mode for YouTube Music",
+  "short_name": "YTM Theater",
+  "version": "1.0.0",
+  "description": "A distraction-free view for YouTube Music: just the album art and playback controls.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://music.youtube.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Toggle theater mode",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "toggle-theater": {
+      "suggested_key": { "default": "Alt+T", "mac": "Alt+T" },
+      "description": "Toggle theater mode"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["theater.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
